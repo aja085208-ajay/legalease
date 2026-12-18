@@ -1,0 +1,6 @@
+{
+  "name": "LegalEase — Permit Eligibility & Secure Document Vault",
+  "description": "AI-powered legal permit eligibility guidance, cryptographic document verification, and compliance vault for India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

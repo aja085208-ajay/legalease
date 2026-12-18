@@ -1,0 +1,221 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'defaultState', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'defaultState', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidString(data.displayName, 1, 120)
+        && isValidString(data.email, 3, 200)
+        && isValidString(data.defaultState, 2, 80)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSecuredDocument(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'fileName', 'mimeType', 'fileSizeBytes', 'sha256Hash',
+          'encryptionAlgorithm', 'encryptionKeyId', 'ivHex', 'documentType',
+          'verificationStatus', 'confidenceLabel', 'issuingAuthority',
+          'maskedIdentifier', 'holderName', 'validitySummary', 'findings',
+          'piiRedacted', 'targetPermitId', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'fileName', 'mimeType', 'fileSizeBytes', 'sha256Hash',
+          'encryptionAlgorithm', 'encryptionKeyId', 'ivHex', 'documentType',
+          'verificationStatus', 'confidenceLabel', 'issuingAuthority',
+          'maskedIdentifier', 'holderName', 'validitySummary', 'findings',
+          'piiRedacted', 'targetPermitId', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidString(data.fileName, 1, 200)
+        && isValidString(data.mimeType, 3, 100)
+        && data.fileSizeBytes is int
+        && data.fileSizeBytes >= 1
+        && data.fileSizeBytes <= 20000000
+        && data.sha256Hash is string
+        && data.sha256Hash.size() == 64
+        && data.sha256Hash.matches('^[a-f0-9]{64}$')
+        && data.encryptionAlgorithm in ['AES-256-GCM']
+        && isValidId(data.encryptionKeyId)
+        && data.encryptionKeyId.size() >= 4
+        && data.encryptionKeyId.size() <= 64
+        && data.ivHex is string
+        && data.ivHex.size() == 24
+        && data.ivHex.matches('^[a-f0-9]{24}$')
+        && isValidString(data.documentType, 2, 100)
+        && data.verificationStatus in ['verified', 'needs_review', 'invalid']
+        && data.confidenceLabel in ['High', 'Medium', 'Low']
+        && isValidString(data.issuingAuthority, 1, 160)
+        && isValidString(data.maskedIdentifier, 1, 64)
+        && isValidString(data.holderName, 1, 120)
+        && isValidString(data.validitySummary, 1, 160)
+        && data.findings is list
+        && data.findings.size() <= 8
+        && (data.findings.size() == 0 || (data.findings[0] is string && data.findings[0].size() <= 240))
+        && data.piiRedacted is bool
+        && isValidId(data.targetPermitId)
+        && data.targetPermitId.size() <= 80
+        && data.createdAt is timestamp;
+    }
+
+    function isValidEligibilityAssessment(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'permitId', 'permitName', 'jurisdiction', 'businessType',
+          'eligibilityStatus', 'verifiedCriteria', 'missingRequirements',
+          'requiredDocuments', 'matchedDocumentIds', 'nextSteps',
+          'officialPortalUrl', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'permitId', 'permitName', 'jurisdiction', 'businessType',
+          'eligibilityStatus', 'verifiedCriteria', 'missingRequirements',
+          'requiredDocuments', 'matchedDocumentIds', 'nextSteps',
+          'officialPortalUrl', 'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.permitId)
+        && data.permitId.size() >= 2
+        && data.permitId.size() <= 80
+        && isValidString(data.permitName, 2, 160)
+        && isValidString(data.jurisdiction, 2, 80)
+        && isValidString(data.businessType, 2, 100)
+        && data.eligibilityStatus in ['eligible', 'partial', 'ineligible']
+        && data.verifiedCriteria is list
+        && data.verifiedCriteria.size() <= 15
+        && (data.verifiedCriteria.size() == 0 || (data.verifiedCriteria[0] is string && data.verifiedCriteria[0].size() <= 240))
+        && data.missingRequirements is list
+        && data.missingRequirements.size() <= 15
+        && (data.missingRequirements.size() == 0 || (data.missingRequirements[0] is string && data.missingRequirements[0].size() <= 240))
+        && data.requiredDocuments is list
+        && data.requiredDocuments.size() <= 15
+        && (data.requiredDocuments.size() == 0 || (data.requiredDocuments[0] is string && data.requiredDocuments[0].size() <= 240))
+        && data.matchedDocumentIds is list
+        && data.matchedDocumentIds.size() <= 15
+        && (data.matchedDocumentIds.size() == 0 || (data.matchedDocumentIds[0] is string && data.matchedDocumentIds[0].size() <= 128))
+        && data.nextSteps is list
+        && data.nextSteps.size() <= 12
+        && (data.nextSteps.size() == 0 || (data.nextSteps[0] is string && data.nextSteps[0].size() <= 240))
+        && isValidString(data.officialPortalUrl, 8, 300)
+        && data.officialPortalUrl.matches('^https://.*')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidChatSession(data, userId) {
+      return data.keys().hasAll(['ownerId', 'title', 'jurisdiction', 'messageCount', 'lastSummary', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'jurisdiction', 'messageCount', 'lastSummary', 'createdAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidString(data.title, 1, 140)
+        && isValidString(data.jurisdiction, 2, 80)
+        && data.messageCount is int
+        && data.messageCount >= 1
+        && data.messageCount <= 500
+        && isValidString(data.lastSummary, 1, 500)
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'defaultState', 'updatedAt']);
+      allow delete: if false;
+
+      match /documents/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && isValidSecuredDocument(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && existing().verificationStatus != 'verified'
+          && isValidSecuredDocument(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().sha256Hash == existing().sha256Hash
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['verificationStatus', 'confidenceLabel', 'findings', 'targetPermitId']);
+        allow delete: if isValidId(userId) && isValidId(docId) && isOwner(userId);
+      }
+
+      match /assessments/{assessmentId} {
+        allow get: if isValidId(userId) && isValidId(assessmentId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(assessmentId)
+          && isOwner(userId)
+          && isValidEligibilityAssessment(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(assessmentId) && isOwner(userId);
+      }
+
+      match /chatSessions/{sessionId} {
+        allow get: if isValidId(userId) && isValidId(sessionId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(sessionId)
+          && isOwner(userId)
+          && isValidChatSession(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(sessionId)
+          && isOwner(userId)
+          && isValidChatSession(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'messageCount', 'lastSummary']);
+        allow delete: if isValidId(userId) && isValidId(sessionId) && isOwner(userId);
+      }
+    }
+  }
+}

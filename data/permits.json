@@ -1,0 +1,311 @@
+[
+  {
+    "id": "bbmp_trade_license",
+    "name": "BBMP Trade License",
+    "kannada_name": "ಬಿಬಿಎಂಪಿ ವ್ಯಾಪಾರ ಪರವಾನಗಿ",
+    "jurisdiction": "Bruhat Bengaluru Mahanagara Palike (BBMP), Karnataka",
+    "issuing_authority": "BBMP Health Department / Revenue Department",
+    "statutory_act": "Bruhat Bengaluru Mahanagara Palike Act, 2020 / Karnataka Municipal Corporations Act, 1976",
+    "category": "Commercial & Retail",
+    "official_portal": "https://bbmptnl.karnataka.gov.in/",
+    "sakala_sla_days": 14,
+    "last_verified": "2026-10-15",
+    "description": "Mandatory license for running commercial trade, food joints, retail stores, clinics, salons, or services within the BBMP municipal jurisdiction in Bengaluru.",
+    "eligibility_rules": {
+      "applicable_states": ["Karnataka"],
+      "applicable_cities": ["Bengaluru"],
+      "applicable_activities": ["Retail", "Food & Beverage", "Healthcare", "Services", "Manufacturing"],
+      "zoning_requirement": "Commercial Zone or Mixed-Use Zone conforming to Revised Master Plan (RMP) 2015",
+      "conditions": [
+        "Premises located on a street meeting BBMP minimum road width criteria (min 40 ft for commercial)",
+        "Property tax up to date (SAS / e-Aasthi verified)",
+        "Trade must not be on the banned or prohibited list of municipal hazards"
+      ]
+    },
+    "required_documents": [
+      "Latest BBMP Property Tax Paid Receipt (SAS PID / e-Aasthi)",
+      "Registered Rent Agreement / Lease Deed (or Title Deed / Khata extract if owner)",
+      "Consent Letter / NOC from building owner",
+      "PAN Card and Aadhaar Card of Proprietor / Partners / Directors",
+      "Route map / Building layout plan of the trade premises",
+      "FSSAI License (Mandatory if dealing with food products)"
+    ],
+    "fee_structure": "Tiered based on trade square footage and category (approx. ₹1,500 to ₹25,000 annually)",
+    "application_steps": [
+      "Visit the BBMP Trade License portal (bbmptnl.karnataka.gov.in)",
+      "Register an applicant account and enter the BBMP SAS Property ID (PID)",
+      "Select your Trade classification code and area in sq. ft.",
+      "Upload mandatory documents and submit application",
+      "Pay the prescribed online fee upon automated verification or inspection",
+      "Download digitally signed Trade License certificate"
+    ]
+  },
+  {
+    "id": "karnataka_shops_act",
+    "name": "Karnataka Shops & Commercial Establishments Registration (Form C)",
+    "kannada_name": "ಕರ್ನಾಟಕ ಅಂಗಡಿಗಳು ಮತ್ತು ವಾಣಿಜ್ಯ ಸಂಸ್ಥೆಗಳ ನೋಂದಣಿ",
+    "jurisdiction": "Department of Labour, Government of Karnataka",
+    "issuing_authority": "Senior Labour Inspector / Department of Labour",
+    "statutory_act": "Karnataka Shops and Commercial Establishments Act, 1961",
+    "category": "Labour & Employment",
+    "official_portal": "https://ekarmika.karnataka.gov.in/",
+    "integrated_portal": "https://sevasindhu.karnataka.gov.in/",
+    "sakala_sla_days": 15,
+    "last_verified": "2026-10-20",
+    "description": "Statutory registration mandatory for every shop or commercial establishment operating in Karnataka within 30 days of starting business, regulating working hours, wages, leaves, and staff conditions.",
+    "eligibility_rules": {
+      "applicable_states": ["Karnataka"],
+      "applicable_activities": ["Retail", "IT / Tech", "Consulting", "Finance", "Services", "Food & Beverage", "Wholesale"],
+      "conditions": [
+        "Applies to any shop, office, agency, or commercial establishment operating in Karnataka",
+        "Mandatory regardless of whether employees are 0 or many (fee scales with employee count)",
+        "Renewal exempted if registered under the updated perpetual e-Karmika regime"
+      ]
+    },
+    "required_documents": [
+      "PAN Card & Aadhaar Card of Proprietor / Managing Partner",
+      "Certificate of Incorporation / Partnership Deed / GST Certificate (if applicable)",
+      "Commercial address proof (Rental agreement + electricity bill)",
+      "List of employees with designation and joining dates",
+      "Challan receipt for prescribed fee"
+    ],
+    "fee_structure": "₹300 for 0 employees up to ₹7,500+ for 50+ employees (one-time registration)",
+    "application_steps": [
+      "Log in to the Karnataka e-Karmika / Seva Sindhu portal",
+      "Fill out Form A (Application for Registration of Establishment)",
+      "Enter employer, managerial, and employee headcount details",
+      "Upload rent agreement and identity credentials",
+      "Submit and pay fee via KIIAN Treasury gateway",
+      "Receive Form C Registration Certificate online with QR code"
+    ]
+  },
+  {
+    "id": "kswift_industry_clearance",
+    "name": "K-Swift Combined Enterprise Clearance (CFE & CFO)",
+    "kannada_name": "ಕೆ-ಸ್ವಿಫ್ಟ್ ಕೈಗಾರಿಕಾ ಅನುಮೋದನೆ",
+    "jurisdiction": "Government of Karnataka (State-wide Single Window)",
+    "issuing_authority": "Karnataka Udyog Mitra & State High Level Clearance Committee (SHLCC)",
+    "statutory_act": "Karnataka Industries (Facilitation) Act, 2002 (Amended 2020)",
+    "category": "Industrial & Manufacturing",
+    "official_portal": "https://kswift.karnataka.gov.in/",
+    "sakala_sla_days": 30,
+    "last_verified": "2026-10-18",
+    "description": "Unified single-window portal enabling manufacturing, industrial, and medium-to-large service ventures to receive 15+ departmental clearances through one Combined Application Form (CAF).",
+    "eligibility_rules": {
+      "applicable_states": ["Karnataka"],
+      "applicable_activities": ["Manufacturing", "Industrial Processing", "Warehousing", "Food Processing", "Biotech"],
+      "conditions": [
+        "Proposed investment in plant & machinery or IT infrastructure",
+        "Subject to KSPCB environmental categorization (White, Green, Orange, Red)",
+        "Under 2020 amendment, MSMEs receive an automatic acknowledgment certificate valid for 3 years without prior inspection"
+      ]
+    },
+    "required_documents": [
+      "Detailed Project Report (DPR) / Brief project profile",
+      "Land ownership documents (KIADB allotment or sale deed or lease agreement)",
+      "Factory building layout plan approved by architect",
+      "Pollution Control details (water consumption, effluent discharge, emissions)",
+      "Power requirement sanctioned from BESCOM/MESCOM/HESCOM",
+      "Incorporation documents (ROC MOA/AOA or LLP Agreement)"
+    ],
+    "fee_structure": "Sliding scale based on total project capital investment",
+    "application_steps": [
+      "Register on K-Swift single-window portal (kswift.karnataka.gov.in)",
+      "Select MSME or Large Enterprise category",
+      "Complete the Combined Application Form (CAF)",
+      "Upload project drawings, environmental metrics, and land docs",
+      "Make combined scrutiny fee payment",
+      "Track status across KSPCB, Fire, Factories & Boilers, and DISCOMs in one dashboard"
+    ]
+  },
+  {
+    "id": "fssai_food_license",
+    "name": "FSSAI Food License / Registration (FoSCoS)",
+    "kannada_name": "ಎಫ್‌ಎಸ್‌ಎಸ್‌ಎಐ ಆಹಾರ ಸುರಕ್ಷತಾ ಪರವಾನಗಿ",
+    "jurisdiction": "Central & State (Food Safety and Standards Authority of India)",
+    "issuing_authority": "Food Safety Commissioner, Health & Family Welfare Department, Karnataka",
+    "statutory_act": "Food Safety and Standards Act, 2006",
+    "category": "Food & Beverage",
+    "official_portal": "https://foscos.fssai.gov.in/",
+    "sakala_sla_days": 30,
+    "last_verified": "2026-10-25",
+    "description": "Mandatory 14-digit registration or license required for all Food Business Operators (FBOs) involved in the manufacture, processing, storage, distribution, sale, or import of food products.",
+    "eligibility_rules": {
+      "applicable_states": ["Karnataka", "All India"],
+      "applicable_activities": ["Food & Beverage", "Catering", "Cloud Kitchen", "Restaurant", "Food Manufacturing", "Grocery"],
+      "conditions": [
+        "Annual turnover < ₹12 Lakhs: Basic FSSAI Registration",
+        "Annual turnover ₹12 Lakhs to ₹20 Crores: State FSSAI License",
+        "Annual turnover > ₹20 Crores or multi-state operations: Central FSSAI License",
+        "Premises must meet Schedule 4 hygienic and sanitary practices"
+      ]
+    },
+    "required_documents": [
+      "Photo ID and Address Proof of the Food Business Operator (FBO)",
+      "Proof of premises possession (Rental deed, electricity bill, NOC)",
+      "Food safety management system plan or certificate",
+      "List of food categories / products to be handled",
+      "Water testing potability report (for restaurants and manufacturers)",
+      "Medical fitness certificates of food handlers"
+    ],
+    "fee_structure": "₹100/yr for Basic Registration; ₹2,000 - ₹5,000/yr for State License",
+    "application_steps": [
+      "Open FoSCoS portal (foscos.fssai.gov.in)",
+      "Enter business turnover and identify category (Basic, State, or Central)",
+      "Fill applicant details and premises particulars",
+      "Upload Food Safety declarations and premises proof",
+      "Pay annual fee online (1 to 5 years tenure)",
+      "Download FSSAI license certificate upon approval"
+    ]
+  },
+  {
+    "id": "gst_registration",
+    "name": "GST Registration (Goods & Services Tax)",
+    "kannada_name": "ಜಿಎಸ್‌ಟಿ ನೋಂದಣಿ",
+    "jurisdiction": "Central Board of Indirect Taxes and Customs (CBIC) & Commercial Taxes Dept, Karnataka",
+    "issuing_authority": "Commercial Taxes Department, Government of Karnataka",
+    "statutory_act": "Central Goods and Services Tax Act, 2017 / Karnataka GST Act, 2017",
+    "category": "Taxation & Finance",
+    "official_portal": "https://www.gst.gov.in/",
+    "sakala_sla_days": 7,
+    "last_verified": "2026-10-20",
+    "description": "Mandatory tax registration for businesses crossing turnover thresholds or engaged in inter-state trade, e-commerce, or voluntary business taxation in India.",
+    "eligibility_rules": {
+      "applicable_states": ["Karnataka", "All India"],
+      "applicable_activities": ["Retail", "Wholesale", "Services", "IT / Tech", "Manufacturing", "E-Commerce"],
+      "conditions": [
+        "Aggregate turnover exceeds ₹40 Lakhs for goods (₹20 Lakhs for services)",
+        "Mandatory for any person making inter-state taxable supply",
+        "Mandatory for sellers on e-commerce platforms (Amazon, Flipkart, Swiggy, Zomato) regardless of turnover",
+        "Voluntary registration permitted for input tax credit (ITC) benefits"
+      ]
+    },
+    "required_documents": [
+      "PAN Card of the Business or Proprietor",
+      "Aadhaar Card of Primary Authorized Signatory",
+      "Proof of business registration (Partnership deed, COI)",
+      "Principal place of business proof (Electricity bill + rent agreement with NOC)",
+      "Bank account proof (Cancelled cheque or bank statement)",
+      "Digital Signature Certificate (DSC) for Companies/LLPs or Aadhaar OTP"
+    ],
+    "fee_structure": "Nil (Government fee is ₹0)",
+    "application_steps": [
+      "Visit GST portal (gst.gov.in) and initiate Part-A of Form GST REG-01",
+      "Authenticate via Mobile and Email OTP to generate Temporary Reference Number (TRN)",
+      "Log in with TRN and complete Part-B with business goods/services HSN/SAC codes",
+      "Undergo Aadhaar-based biometric/OTP authentication",
+      "Application Reference Number (ARN) issued within 15 minutes",
+      "GSTIN issued within 7 working days upon officer validation"
+    ]
+  },
+  {
+    "id": "kspcb_pollution_clearance",
+    "name": "KSPCB Consent for Establishment (CFE) & Consent for Operation (CFO)",
+    "kannada_name": "ಕರ್ನಾಟಕ ರಾಜ್ಯ ಮಾಲಿನ್ಯ ನಿಯಂತ್ರಣ ಮಂಡಳಿ ಅನುಮೋದನೆ",
+    "jurisdiction": "Karnataka State Pollution Control Board (KSPCB)",
+    "issuing_authority": "Member Secretary / Environmental Officer, KSPCB",
+    "statutory_act": "Water (Prevention & Control of Pollution) Act, 1974 / Air Act, 1981",
+    "category": "Environmental & Safety",
+    "official_portal": "https://kspcb.karnataka.gov.in/",
+    "integrated_portal": "https://kswift.karnataka.gov.in/",
+    "sakala_sla_days": 45,
+    "last_verified": "2026-10-10",
+    "description": "Environmental authorization mandatory for industrial establishments, hospitals, large construction projects, and manufacturing plants classified into White, Green, Orange, or Red categories.",
+    "eligibility_rules": {
+      "applicable_states": ["Karnataka"],
+      "applicable_activities": ["Manufacturing", "Healthcare", "Food Processing", "Automobile Workshop", "Chemicals"],
+      "conditions": [
+        "White Category: Highly non-polluting (only online intimation required, no formal consent needed)",
+        "Green Category: Low pollution potential (fast-track consent)",
+        "Orange & Red Category: Medium to severe pollution potential; requires rigorous ETP/STP design and public review"
+      ]
+    },
+    "required_documents": [
+      "Site plan showing boundary, surrounding landmarks, and water bodies within 500m",
+      "Detailed manufacturing process flow diagram and raw material consumption",
+      "Effluent Treatment Plant (ETP) or Sewage Treatment Plant (STP) design proposal",
+      "Air pollution control equipment details (chimney height, bag filters, scrubbers)",
+      "Capital investment certificate issued by Chartered Accountant"
+    ],
+    "fee_structure": "Calculated on Gross Fixed Assets / Total Capital Investment",
+    "application_steps": [
+      "Access XGN (Extended Green Node) portal or K-Swift platform",
+      "Classify enterprise under CPCB industry categorizer",
+      "Upload engineering designs for pollution abatement equipment",
+      "Submit application for Consent to Establish (CFE) before factory construction",
+      "Apply for Consent to Operate (CFO) post construction prior to production launch"
+    ]
+  },
+  {
+    "id": "karnataka_fire_noc",
+    "name": "Karnataka Fire & Emergency Services NOC",
+    "kannada_name": "ಅಗ್ನಿಶಾಮಕ ಇಲಾಖೆ ನಿರಾಕ್ಷೇಪಣಾ ಪ್ರಮಾಣಪತ್ರ (NOC)",
+    "jurisdiction": "Karnataka State Fire and Emergency Services (KSFES)",
+    "issuing_authority": "Director General of Police / Chief Fire Officer, KSFES",
+    "statutory_act": "Karnataka Fire Force Act, 1964 and National Building Code (NBC) 2016",
+    "category": "Environmental & Safety",
+    "official_portal": "https://ksfes.karnataka.gov.in/",
+    "sakala_sla_days": 21,
+    "last_verified": "2026-10-12",
+    "description": "Fire safety certificate and clearance mandatory for commercial buildings, educational institutions, cinema halls, hospitals, and high-rise structures.",
+    "eligibility_rules": {
+      "applicable_states": ["Karnataka"],
+      "applicable_activities": ["Healthcare", "Commercial & Retail", "Education", "Manufacturing", "Hospitality"],
+      "conditions": [
+        "Mandatory for high-rise buildings (height >= 15 meters)",
+        "Mandatory for educational buildings with area > 500 sq.m",
+        "Mandatory for assembly halls, malls, and restaurants with capacity > 50 persons",
+        "Premises must install fire alarms, hydrants, smoke detectors, and emergency exits conforming to NBC 2016"
+      ]
+    },
+    "required_documents": [
+      "Architectural drawings highlighting fire exit staircases and driveway",
+      "Structural stability certificate",
+      "Copy of approved building plan sanction from BBMP / BDA / Local authority",
+      "Hydrant and fire pump capacity calculations",
+      "Site photographs showing driveway clearance around the building"
+    ],
+    "fee_structure": "Calculated per square meter of built-up area",
+    "application_steps": [
+      "Submit preliminary application along with building drawings on KSFES online portal",
+      "Undergo joint technical inspection by Divisional Fire Officer",
+      "Implement designated firefighting provisions",
+      "Submit compliance verification and obtain Final Fire Clearance Certificate"
+    ]
+  },
+  {
+    "id": "ejanma_vital_records",
+    "name": "e-JanMa Vital Records & Verification",
+    "kannada_name": "ಇ-ಜನ್ಮ ನಾಗರಿಕ ಪ್ರಮಾಣಪತ್ರ",
+    "jurisdiction": "Directorate of Economics & Statistics, Government of Karnataka",
+    "issuing_authority": "Chief Registrar of Births and Deaths / Sub-registrar (e-JanMa)",
+    "statutory_act": "Registration of Births and Deaths (RBD) Act, 1969",
+    "category": "Citizen Services & Identity",
+    "official_portal": "https://ejanma.karnataka.gov.in/",
+    "integrated_portal": "https://sevasindhu.karnataka.gov.in/",
+    "sakala_sla_days": 7,
+    "last_verified": "2026-10-30",
+    "description": "Official Karnataka statutory registry for issuing and verifying digitized Birth and Death certificates required as primary eligibility credentials for trade licenses, legal heir certificates, and succession procedures.",
+    "eligibility_rules": {
+      "applicable_states": ["Karnataka"],
+      "applicable_activities": ["Citizen Services", "Succession & Legal Heir", "Age & Identity Verification"],
+      "conditions": [
+        "Registration within 21 days is free at hospital / local registrar",
+        "Delayed registration (beyond 21 days up to 1 year) requires Assistant Director / Tahsildar sanction",
+        "Mandatory baseline document for claiming legal heirship in business inheritance"
+      ]
+    },
+    "required_documents": [
+      "Hospital Birth/Death intimation slip (Form 1 or Form 2)",
+      "Aadhaar card of parents / deceased",
+      "Address proof of residence in Karnataka",
+      "Affidavit in case of delayed registration (beyond 30 days)"
+    ],
+    "fee_structure": "Free within 21 days; nominal delayed search fees ₹5 - ₹50",
+    "application_steps": [
+      "Verify registration online via e-JanMa portal using hospital registration number",
+      "If missing, apply via Seva Sindhu or Nadakacheri center with Tahsildar order",
+      "Download digitally signed QR-coded certificate recognized across all state departments"
+    ]
+  }
+]

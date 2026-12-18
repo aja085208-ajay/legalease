@@ -1,0 +1,294 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile for an authenticated LegalEase user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "defaultState": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "defaultState", "createdAt", "updatedAt"]
+    },
+    "SecuredDocument": {
+      "title": "SecuredDocument",
+      "description": "Cryptographically fingerprinted and PII-masked legal document verification record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "fileSizeBytes": {
+          "type": "integer"
+        },
+        "sha256Hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "encryptionAlgorithm": {
+          "type": "string",
+          "enum": ["AES-256-GCM"],
+          "maxLength": 32
+        },
+        "encryptionKeyId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "ivHex": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$",
+          "minLength": 24,
+          "maxLength": 24
+        },
+        "documentType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["verified", "needs_review", "invalid"],
+          "maxLength": 24
+        },
+        "confidenceLabel": {
+          "type": "string",
+          "enum": ["High", "Medium", "Low"],
+          "maxLength": 16
+        },
+        "issuingAuthority": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "maskedIdentifier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "holderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "validitySummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "findings": {
+          "type": "array"
+        },
+        "piiRedacted": {
+          "type": "boolean"
+        },
+        "targetPermitId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "fileName",
+        "mimeType",
+        "fileSizeBytes",
+        "sha256Hash",
+        "encryptionAlgorithm",
+        "encryptionKeyId",
+        "ivHex",
+        "documentType",
+        "verificationStatus",
+        "confidenceLabel",
+        "issuingAuthority",
+        "maskedIdentifier",
+        "holderName",
+        "validitySummary",
+        "findings",
+        "piiRedacted",
+        "targetPermitId",
+        "createdAt"
+      ]
+    },
+    "EligibilityAssessment": {
+      "title": "EligibilityAssessment",
+      "description": "Saved permit eligibility assessment and required document gap report.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "permitId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "permitName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "businessType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "eligibilityStatus": {
+          "type": "string",
+          "enum": ["eligible", "partial", "ineligible"],
+          "maxLength": 24
+        },
+        "verifiedCriteria": {
+          "type": "array"
+        },
+        "missingRequirements": {
+          "type": "array"
+        },
+        "requiredDocuments": {
+          "type": "array"
+        },
+        "matchedDocumentIds": {
+          "type": "array"
+        },
+        "nextSteps": {
+          "type": "array"
+        },
+        "officialPortalUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "permitId",
+        "permitName",
+        "jurisdiction",
+        "businessType",
+        "eligibilityStatus",
+        "verifiedCriteria",
+        "missingRequirements",
+        "requiredDocuments",
+        "matchedDocumentIds",
+        "nextSteps",
+        "officialPortalUrl",
+        "createdAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Saved LegalEase AI Permit Assistant conversation summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "jurisdiction": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "lastSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "jurisdiction", "messageCount", "lastSummary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile isolated by owner UID."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/SecuredDocument" },
+      "description": "Owner-scoped secured document hashes, encryption metadata, and verification findings."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/EligibilityAssessment" },
+      "description": "Owner-scoped permit eligibility evaluations and missing requirement checklists."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Owner-scoped saved AI consultation summaries."
+    }
+  }
+}

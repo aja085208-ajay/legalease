@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LegalEase | Dual-Interface AI Chatbot & Secure Document Eligibility System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    }
+    .tab-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .dropzone {
+      border: 2px dashed #93c5fd;
+      transition: all 0.2s ease-in-out;
+    }
+    .dropzone.dragover {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP INSTITUTIONAL BAR -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center space-x-2">
+        <span class="bg-blue-600 text-white font-bold px-2 py-0.5 rounded text-[10px] tracking-wide">DR. AIT MINI PROJECT</span>
+        <span>Dept. of Information Science & Engineering | Dr. Ambedkar Institute of Technology, Bengaluru</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span><i class="fa-solid fa-lock text-emerald-400 mr-1"></i> AES-256-GCM + SHA-256 Document Security</span>
+        <span class="text-emerald-400 font-semibold flex items-center"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block mr-1.5 animate-pulse"></span> System Live</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('tab-chatbot')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+          <i class="fa-solid fa-scale-balanced text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-display font-bold tracking-tight text-slate-900 leading-none">LegalEase<span class="text-blue-600">.ai</span></h1>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5">AI Chatbot & Secure Document Eligibility Platform</p>
+        </div>
+      </div>
+
+      <!-- TWO PRIMARY INTERFACES + REFERENCE -->
+      <nav class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+        <button onclick="switchTab('tab-chatbot')" id="btn-tab-chatbot" class="tab-btn active px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2">
+          <i class="fa-solid fa-robot"></i> Interface 1: AI Chatbot
+        </button>
+        <button onclick="switchTab('tab-verify')" id="btn-tab-verify" class="tab-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved"></i> Interface 2: Secure Document & Eligibility
+        </button>
+        <button onclick="switchTab('tab-portals')" id="btn-tab-portals" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-landmark"></i> Portals & Info
+        </button>
+      </nav>
+
+      <div class="hidden sm:flex items-center space-x-2">
+        <a href="/docs" target="_blank" class="text-xs font-semibold text-slate-600 hover:text-blue-600 transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white">
+          <i class="fa-solid fa-code text-blue-500"></i> API Docs
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- COMPACT HERO -->
+  <section class="hero-gradient text-white py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 bg-blue-500/20 text-blue-200 border border-blue-400/30 px-3 py-1 rounded-full text-xs font-semibold mb-3">
+          <i class="fa-solid fa-shield-check text-emerald-400"></i> Dual-Interface LegalTech Architecture
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-display font-extrabold tracking-tight leading-tight">
+          Ask the AI Chatbot or Verify &amp; Secure Your Legal Documents
+        </h2>
+        <p class="mt-2.5 text-slate-300 text-xs sm:text-sm leading-relaxed">
+          <strong>Interface 1</strong> answers permit eligibility &amp; regulatory questions in natural language.
+          <strong>Interface 2</strong> validates file signatures, encrypts documents with AES-256-GCM, masks sensitive PII, verifies authenticity, and audits portal eligibility criteria.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 shrink-0">
+        <button onclick="switchTab('tab-chatbot')" class="text-left bg-white/10 hover:bg-white/20 backdrop-blur-md p-3.5 rounded-xl border border-white/15 transition">
+          <p class="text-xs font-bold text-blue-200">INTERFACE 1</p>
+          <p class="text-sm font-bold text-white mt-0.5"><i class="fa-solid fa-comments mr-1"></i> AI Eligibility Chatbot</p>
+        </button>
+        <button onclick="switchTab('tab-verify')" class="text-left bg-white/10 hover:bg-white/20 backdrop-blur-md p-3.5 rounded-xl border border-white/15 transition">
+          <p class="text-xs font-bold text-emerald-300">INTERFACE 2</p>
+          <p class="text-sm font-bold text-white mt-0.5"><i class="fa-solid fa-file-shield mr-1"></i> Secure Doc Verifier</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- ================= INTERFACE 1: AI CHATBOT + ELIGIBILITY CALCULATOR ================= -->
+    <div id="tab-chatbot" class="tab-content block space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left / Main: Conversational AI Chatbot -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-700 px-2 py-0.5 rounded">Interface 1</span>
+              <h3 class="text-lg font-display font-bold text-slate-900 mt-1 flex items-center gap-2">
+                <i class="fa-solid fa-robot text-blue-600"></i> LegalEase AI Chatbot
+              </h3>
+              <p class="text-xs text-slate-500">Ask about business permits, eligibility thresholds, Sakala SLAs, and required documents.</p>
+            </div>
+          </div>
+
+          <!-- Preset Chips -->
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <button onclick="askQuestion('What permits are required to start a cafe in Indiranagar Bengaluru with 25 lakh turnover?')" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 px-2.5 py-1 rounded-full transition">
+              🍽️ Cafe in Bengaluru (25L)
+            </button>
+            <button onclick="askQuestion('What registrations are needed for an IT startup with 8 employees?')" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 px-2.5 py-1 rounded-full transition">
+              💻 IT Startup (8 staff)
+            </button>
+            <button onclick="askQuestion('Can I get a BBMP Trade License from a residential apartment?')" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 px-2.5 py-1 rounded-full transition">
+              ⚠️ Residential Zoning Rules
+            </button>
+            <button onclick="askQuestion('What clearances are needed for a manufacturing plant in Karnataka?')" class="text-[11px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 px-2.5 py-1 rounded-full transition">
+              🏭 Manufacturing Unit
+            </button>
+          </div>
+
+          <!-- Chat Feed -->
+          <div id="chatMessages" class="mt-4 h-[430px] overflow-y-auto space-y-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs shrink-0 font-bold">LE</div>
+              <div class="bg-white p-3.5 rounded-2xl rounded-tl-sm border border-slate-200 shadow-sm text-xs sm:text-sm leading-relaxed text-slate-800">
+                Hello! I am <strong>LegalEase AI</strong>. Tell me your business activity, city (e.g., Bengaluru), turnover, and premises type, and I will list the applicable permits, eligibility criteria, required documents, and official portals.
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="mt-4 flex gap-2">
+            <input type="text" id="chatInput" placeholder="Ask e.g., What permits do I need for a cloud kitchen under 12 lakhs?" class="flex-1 bg-white border border-slate-300 text-xs sm:text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm" onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 rounded-xl text-sm font-semibold transition flex items-center justify-center">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Structured Eligibility Criteria Checker -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 shadow-sm">
+          <h3 class="text-base font-display font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-indigo-600"></i> Quick Eligibility Criteria Check
+          </h3>
+          <p class="text-xs text-slate-500 mt-1">Or enter exact business parameters for a deterministic ARGUS rule evaluation.</p>
+
+          <form id="eligibilityForm" class="mt-4 space-y-3" onsubmit="event.preventDefault(); runEligibilityCheck();">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Sector / Activity</label>
+                <select id="el_activity" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-2">
+                  <option value="Food & Beverage">Food &amp; Beverage</option>
+                  <option value="Retail">Retail Trade</option>
+                  <option value="IT / Tech" selected>IT / Tech Startup</option>
+                  <option value="Manufacturing">Manufacturing</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Services">Services</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">City</label>
+                <select id="el_city" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-2">
+                  <option value="Bengaluru" selected>Bengaluru (BBMP)</option>
+                  <option value="Mysuru">Mysuru</option>
+                  <option value="Hubballi-Dharwad">Hubballi-Dharwad</option>
+                  <option value="Mangaluru">Mangaluru</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Structure</label>
+                <select id="el_structure" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-2">
+                  <option value="Proprietorship">Proprietorship</option>
+                  <option value="Partnership">Partnership</option>
+                  <option value="Private Limited" selected>Private Limited</option>
+                  <option value="LLP">LLP</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Premises</label>
+                <select id="el_premises" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-2">
+                  <option value="Rented Commercial" selected>Rented Commercial</option>
+                  <option value="Owned Commercial">Owned Commercial</option>
+                  <option value="Residential">Residential</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Turnover (INR ₹)</label>
+                <input type="number" id="el_turnover" value="3500000" step="100000" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-2">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Employees</label>
+                <input type="number" id="el_employees" value="8" min="0" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-2">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Area (Sq.Ft)</label>
+                <input type="number" id="el_area" value="1200" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-2">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Building Height (m)</label>
+                <input type="number" id="el_height" value="6.0" step="0.5" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-2.5 py-2">
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2 text-xs">
+              <label class="flex items-center space-x-2 cursor-pointer">
+                <input type="checkbox" id="el_food" class="rounded text-blue-600">
+                <span>Involves Food Handling (FSSAI)</span>
+              </label>
+              <label class="flex items-center space-x-2 cursor-pointer">
+                <input type="checkbox" id="el_interstate" class="rounded text-blue-600">
+                <span>Inter-state / E-Commerce Sales (GST)</span>
+              </label>
+              <label class="flex items-center space-x-2 cursor-pointer">
+                <input type="checkbox" id="el_industrial" class="rounded text-blue-600">
+                <span>Industrial Effluent / Emissions (KSPCB)</span>
+              </label>
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass-chart"></i> Check Eligibility Criteria
+            </button>
+          </form>
+
+          <div id="eligibilityResults" class="mt-4 hidden space-y-3 max-h-[340px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= INTERFACE 2: SECURE DOCUMENT VERIFIER & ELIGIBILITY ================= -->
+    <div id="tab-verify" class="tab-content hidden space-y-6">
+
+      <!-- Security Controls + Upload Card -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Interface 2</span>
+            <h3 class="text-lg font-display font-bold text-slate-900 mt-1 flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-emerald-600"></i> Secure Document Upload, Verification &amp; Eligibility Criteria
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Every uploaded file undergoes magic-byte validation, SHA-256 hashing, PII masking, AES-256-GCM encryption, and statutory eligibility verification.
+            </p>
+          </div>
+          <div class="w-full lg:w-96">
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Target Government Portal</label>
+            <select id="targetPortalSelect" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-500">
+              <option value="auto">🔍 Auto-Detect Across All Government Portals</option>
+              <option value="bbmp_trade_license">🏢 BBMP Trade License Portal (bbmptnl.karnataka.gov.in)</option>
+              <option value="karnataka_shops_act">📜 Karnataka Shops &amp; Establishments - e-Karmika</option>
+              <option value="fssai_food_license">🍽️ FSSAI Food Safety FoSCoS Portal</option>
+              <option value="kswift_industry_clearance">🏭 K-Swift Single Window Clearances</option>
+              <option value="gst_registration">💰 GST Registration Portal (gst.gov.in)</option>
+              <option value="kspcb_pollution_clearance">🌿 KSPCB Pollution Clearance Portal</option>
+              <option value="karnataka_fire_noc">🚒 Karnataka Fire &amp; Emergency Services NOC</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Document Security Settings Bar -->
+        <div class="mt-5 bg-slate-900 text-slate-100 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">
+              <i class="fa-solid fa-vault mr-1"></i> Document Security Mode
+            </label>
+            <select id="storageModeSelect" class="w-full bg-slate-800 border border-slate-700 text-white text-xs rounded-xl px-3 py-2.5">
+              <option value="encrypted_vault" selected>🔐 AES-256-GCM Encrypted Vault (Store Safely at Rest)</option>
+              <option value="zero_retention">🧹 Zero-Retention Mode (Verify in RAM &amp; Purge Immediately)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-blue-300 mb-1">
+              <i class="fa-solid fa-key mr-1"></i> Optional Passphrase Lock (PBKDF2)
+            </label>
+            <input type="password" id="vaultPassphrase" placeholder="Leave blank to use Vault Master Key" class="w-full bg-slate-800 border border-slate-700 text-white placeholder-slate-400 text-xs rounded-xl px-3 py-2.5">
+          </div>
+          <div class="flex items-center justify-between bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5">
+            <label for="redactPiiToggle" class="text-xs font-medium cursor-pointer flex items-center gap-2">
+              <i class="fa-solid fa-user-secret text-amber-400"></i> Auto-Mask PII (Aadhaar/PAN/Phone)
+            </label>
+            <input type="checkbox" id="redactPiiToggle" checked class="w-4 h-4 rounded text-emerald-500">
+          </div>
+        </div>
+
+        <!-- File Upload + Samples -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2">
+            <div id="dropZone" class="dropzone rounded-2xl p-8 text-center cursor-pointer bg-slate-50 hover:bg-blue-50/50 transition">
+              <input type="file" id="fileInput" class="hidden" accept=".pdf,.docx,.txt">
+              <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-3 shadow-inner">
+                <i class="fa-solid fa-file-shield"></i>
+              </div>
+              <h4 class="text-sm font-bold text-slate-800">Drag &amp; Drop your legal document here, or <span class="text-blue-600 underline">browse</span></h4>
+              <p class="text-xs text-slate-500 mt-1">Validated PDF, DOCX, or TXT (Max 10 MB) &bull; Spoofed/corrupted headers blocked automatically</p>
+              <div id="selectedFileName" class="mt-3 text-xs font-semibold text-emerald-600 hidden"></div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
+                <i class="fa-solid fa-flask text-blue-500"></i> Quick Test Samples:
+              </h4>
+              <div class="space-y-2">
+                <button onclick="loadSample('bbmp')" class="w-full text-left text-xs bg-white hover:bg-blue-50 border border-slate-200 p-2.5 rounded-xl font-medium transition flex items-center justify-between">
+                  <span><i class="fa-solid fa-receipt text-blue-600 mr-1.5"></i> BBMP Property Tax (SAS PID 2025-26)</span>
+                  <i class="fa-solid fa-chevron-right text-slate-400 text-[10px]"></i>
+                </button>
+                <button onclick="loadSample('commercial_rent')" class="w-full text-left text-xs bg-white hover:bg-blue-50 border border-slate-200 p-2.5 rounded-xl font-medium transition flex items-center justify-between">
+                  <span><i class="fa-solid fa-file-contract text-emerald-600 mr-1.5"></i> Commercial Rental Lease (Bengaluru)</span>
+                  <i class="fa-solid fa-chevron-right text-slate-400 text-[10px]"></i>
+                </button>
+                <button onclick="loadSample('residential_rent')" class="w-full text-left text-xs bg-white hover:bg-amber-50 border border-slate-200 p-2.5 rounded-xl font-medium transition flex items-center justify-between">
+                  <span><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1.5"></i> Residential Lease (Zoning Risk Flag)</span>
+                  <i class="fa-solid fa-chevron-right text-slate-400 text-[10px]"></i>
+                </button>
+                <button onclick="loadSample('pan')" class="w-full text-left text-xs bg-white hover:bg-blue-50 border border-slate-200 p-2.5 rounded-xl font-medium transition flex items-center justify-between">
+                  <span><i class="fa-solid fa-id-card text-indigo-600 mr-1.5"></i> Proprietorship PAN Card (PII Test)</span>
+                  <i class="fa-solid fa-chevron-right text-slate-400 text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+            <button onclick="runVerification()" id="verifyBtn" class="mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-lock"></i> Secure, Verify &amp; Check Eligibility
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verification + Security Output -->
+      <div id="verificationResults" class="hidden space-y-6"></div>
+
+      <!-- Encrypted Vault & Tamper Detection Manager -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h4 class="text-base font-display font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-vault text-blue-600"></i> Encrypted Document Vault &amp; SHA-256 Tamper Check
+            </h4>
+            <p class="text-xs text-slate-500">All documents saved in Vault Mode are AES-256-GCM encrypted in <code>vault/*.enc</code>. You can verify integrity, decrypt, or permanently shred them.</p>
+          </div>
+          <button onclick="loadVaultRecords()" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-rotate mr-1"></i> Refresh Vault
+          </button>
+        </div>
+        <div id="vaultRecordsContainer" class="mt-4 text-xs text-slate-500">Loading encrypted vault records...</div>
+      </div>
+    </div>
+
+    <!-- ================= PORTALS & ACADEMIC INFO ================= -->
+    <div id="tab-portals" class="tab-content hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-xl font-display font-bold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-landmark text-blue-600"></i> Verified Government Portals Directory
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Official Karnataka &amp; Central portals with Sakala turnaround SLAs.</p>
+        </div>
+        <input type="text" id="portalSearchInput" onkeyup="filterPortals()" placeholder="Filter portals or acts..." class="text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 w-64 shadow-sm">
+      </div>
+
+      <div id="portalsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="glass-card rounded-2xl p-6 shadow-sm">
+        <h4 class="text-base font-display font-bold text-slate-900 mb-3">
+          <i class="fa-solid fa-graduation-cap text-blue-600 mr-1.5"></i> Dr. Ambedkar Institute of Technology — Project Team &amp; Research Mapping
+        </h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-4">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>Guide:</strong> Dr. Neetha Natesh<br><span class="text-blue-600">Professor, Dept. ISE</span></div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>Ajay H S</strong><br><span class="font-mono text-slate-500">1DA24IS003</span></div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>Aryanand Kumar Gupta</strong><br><span class="font-mono text-slate-500">1DA24IS011</span></div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>Bhuvanesh M V</strong><br><span class="font-mono text-slate-500">1DA24IS018</span></div>
+        </div>
+        <p class="text-xs text-slate-600">Grounded in <strong>ARGUS (2025)</strong>, <strong>AILQA (2026)</strong>, <strong>LegalRAG (2025)</strong>, and <strong>Gov-RAG (2025)</strong>.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="font-semibold text-white">LegalEase : Dual-Interface AI Chatbot &amp; Secure Document Verification System</p>
+      <p>Dr. Ambedkar Institute of Technology | School of CSE / Dept. of ISE (2025–2026)</p>
+    </div>
+  </footer>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
